@@ -7,7 +7,7 @@ Este directorio contiene las decisiones y artefactos del proyecto. La documentac
 | Fase | Documento | Estado |
 |---|---|---|
 | 1. Definición del problema | [01-problem-definition.md](01-problem-definition.md) | Completada y aprobada |
-| 2. Requisitos | [02-requirements.md](02-requirements.md) | Completada, pendiente de aprobación |
+| 2. Requisitos | [02-requirements.md](02-requirements.md) | Completada y aprobada |
 | 3. Arquitectura y diseño | Pendiente | — |
 | 4. Seguridad y amenazas | Pendiente | — |
 | 5. Implementación | Pendiente | — |

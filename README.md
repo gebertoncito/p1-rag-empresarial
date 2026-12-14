@@ -9,7 +9,7 @@ Asistente interno de documentación con recuperación aumentada, citas verificab
 | Fase | Estado |
 |---|---|
 | 1. Definición del problema | Completada y aprobada |
-| 2. Requisitos | Completada — pendiente de aprobación |
+| 2. Requisitos | Completada y aprobada |
 | 3. Arquitectura y diseño | Pendiente |
 | 4. Seguridad y amenazas | Pendiente |
 | 5. Implementación | Pendiente |

@@ -1,6 +1,6 @@
 # Fase 2 — Requisitos
 
-> **Estado:** propuesta para revisión y cierre de fase  
+> **Estado:** cerrada y aprobada por el usuario el 2026-12-14
 > **Fecha:** 2026-12-14  
 > **Proyecto:** P1 — Asistente RAG empresarial  
 > **Rol:** Tech Lead / AI Engineer  
@@ -717,15 +717,27 @@ No es código; es el orden de trabajo que se cerrará en las siguientes fases.
 
 ## 16. Criterios de aceptación de la Fase 2
 
-- [ ] Requisitos funcionales con ID y formato EARS.
-- [ ] Requisitos no funcionales con targets verificables.
-- [ ] Superficie de API y códigos de error definidos.
-- [ ] Entidades, restricciones y retención definidas.
-- [ ] Criterios Given/When/Then para flujos críticos.
-- [ ] Matriz de trazabilidad requisito → prueba → evidencia.
-- [ ] Riesgos específicos y mitigaciones.
-- [ ] Fuera de alcance explícito.
-- [ ] Decisiones abiertas con dueño y fase.
-- [ ] Licencia MIT aplicada al repositorio.
-- [ ] Sin código de negocio escrito.
-- [ ] Aprobación del usuario para pasar a Fase 3.
+- [x] Requisitos funcionales con ID y formato EARS.
+- [x] Requisitos no funcionales con targets verificables.
+- [x] Superficie de API y códigos de error definidos.
+- [x] Entidades, restricciones y retención definidas.
+- [x] Criterios Given/When/Then para flujos críticos.
+- [x] Matriz de trazabilidad requisito → prueba → evidencia.
+- [x] Riesgos específicos y mitigaciones.
+- [x] Fuera de alcance explícito.
+- [x] Decisiones abiertas con dueño y fase.
+- [x] Licencia MIT aplicada al repositorio.
+- [x] Sin código de negocio escrito.
+- [x] Aprobación del usuario para pasar a Fase 3.
+
+### 16.1 Decisiones de revisión aprobadas
+
+El usuario delegó en el Tech Lead las decisiones de revisión y confirmó el cierre de la fase. Se aceptan estos valores:
+
+- **Sin streaming en el MVP.** Las respuestas se entregan completas en JSON; el streaming se evalúa después del MVP.
+- **Access token de 15 minutos + refresh token rotativo de 7 días.** La revocación por familia y la rotación quedan como requisito.
+- **Límites del MVP:** 20 MB por archivo, 100 documentos y ~10 000 chunks.
+- **Retención:** auditoría 180 días; logs locales 30 días.
+- **Copyright:** `gebertoncito` como titular en `LICENSE`; se puede sustituir por el nombre legal del usuario si lo aporta.
+
+**Aprobación:** el usuario confirmó el cierre de la Fase 2 el 2026-12-14.
