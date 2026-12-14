@@ -8,8 +8,8 @@ Asistente interno de documentación con recuperación aumentada, citas verificab
 
 | Fase | Estado |
 |---|---|
-| 1. Definición del problema | Completada — pendiente de aprobación |
-| 2. Requisitos | Pendiente |
+| 1. Definición del problema | Completada y aprobada |
+| 2. Requisitos | Completada — pendiente de aprobación |
 | 3. Arquitectura y diseño | Pendiente |
 | 4. Seguridad y amenazas | Pendiente |
 | 5. Implementación | Pendiente |
@@ -103,6 +103,7 @@ docker compose down -v
 
 - [Índice de documentación](docs/README.md)
 - [Fase 1 — Definición del problema](docs/01-problem-definition.md)
+- [Fase 2 — Requisitos](docs/02-requirements.md)
 - [ADR-001 — PostgreSQL + pgvector](docs/adr/ADR-001-postgresql-pgvector.md)
 
 ## Estructura
@@ -113,12 +114,14 @@ p1-rag-empresarial/
     adr/
     README.md
     01-problem-definition.md
+    02-requirements.md
   infra/
     compose.yml
     init/
       01-extensions.sql
   .env.example
   .gitignore
+  LICENSE
   README.md
 ```
 
@@ -134,4 +137,4 @@ La estructura de `app/`, `tests/`, `eval/` y `web/` se creará en la Fase 5, des
 
 ## Licencia
 
-Pendiente de decisión. Recomendación: MIT para un portfolio, o Apache-2.0 si se quiere una concesión explícita de patentes.
+MIT. Consulta [LICENSE](LICENSE).

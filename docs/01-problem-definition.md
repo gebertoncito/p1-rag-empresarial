@@ -1,6 +1,6 @@
 # Fase 1 — Definición del problema
 
-> **Estado:** propuesta para revisión y cierre de fase  
+> **Estado:** cerrada y aprobada por el usuario el 2026-12-14
 > **Fecha:** 2026-12-14  
 > **Proyecto:** P1 — Asistente RAG empresarial  
 > **Rol:** Tech Lead / AI Engineer  
@@ -324,13 +324,15 @@ El set se congela antes de ajustar el retrieval. Se usan 40 casos para desarroll
 
 ### 9.3 Criterios de aceptación de la Fase 1
 
-- [ ] Problema y usuarios revisados.
-- [ ] Alcance y no-goals aprobados.
-- [ ] KPIs y targets aprobados.
-- [ ] Riesgos y mitigaciones revisados.
-- [ ] ADR-001 aceptado.
-- [ ] Decisiones abiertas identificadas con dueño y fase.
-- [ ] Sin código de negocio escrito.
+- [x] Problema y usuarios revisados.
+- [x] Alcance y no-goals aprobados.
+- [x] KPIs y targets aprobados.
+- [x] Riesgos y mitigaciones revisados.
+- [x] ADR-001 aceptado.
+- [x] Decisiones abiertas identificadas con dueño y fase.
+- [x] Sin código de negocio escrito.
+
+**Aprobación:** el usuario confirmó el cierre de la Fase 1 el 2026-12-14.
 
 ---
 
@@ -354,17 +356,17 @@ El set se congela antes de ajustar el retrieval. Se usan 40 casos para desarroll
 | Pipeline RAG propio | Entender y defender retrieval, citas y evaluación; LangChain no es requisito |
 | Sin fine-tuning | RAG resuelve conocimiento cambiante y permisos; fine-tuning no da citas |
 | Sin OCR | Reduce alcance; se documenta como limitación |
+| Licencia MIT | Aprobada por el usuario; permite reutilización con atribución |
+| Repositorio `gebertoncito/p1-rag-empresarial` | Un repositorio por proyecto, público desde el inicio |
 
 ### 10.3 Preguntas abiertas
 
 | Pregunta | Dueño | Se resuelve en |
 |---|---|---|
-| ¿Licencia MIT o Apache-2.0? | Usuario | Antes de publicar |
 | ¿Modelo de embeddings: `multilingual-e5-small` o `bge-m3`? | Tech Lead | Fase 5, con benchmark |
 | ¿Proveedor API opcional para demo? | Usuario | Fase 9, solo si hay presupuesto |
 | ¿Despliegue local o free tier? | Tech Lead | Fase 9 |
 | ¿Set de documentos sintéticos exacto? | Tech Lead | Fase 5 |
-| ¿Nombre y propietario del repo GitHub? | Usuario | Ahora |
 
 ---
 

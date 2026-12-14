@@ -6,8 +6,8 @@ Este directorio contiene las decisiones y artefactos del proyecto. La documentac
 
 | Fase | Documento | Estado |
 |---|---|---|
-| 1. Definición del problema | [01-problem-definition.md](01-problem-definition.md) | Completada, pendiente de aprobación |
-| 2. Requisitos | Pendiente | — |
+| 1. Definición del problema | [01-problem-definition.md](01-problem-definition.md) | Completada y aprobada |
+| 2. Requisitos | [02-requirements.md](02-requirements.md) | Completada, pendiente de aprobación |
 | 3. Arquitectura y diseño | Pendiente | — |
 | 4. Seguridad y amenazas | Pendiente | — |
 | 5. Implementación | Pendiente | — |
@@ -31,3 +31,4 @@ Este directorio contiene las decisiones y artefactos del proyecto. La documentac
 3. No se avanza de fase sin criterios de aceptación y preguntas de comprensión.
 4. Cada dependencia y cada servicio deben justificar su coste operativo.
 5. El proyecto debe poder explicarse en una entrevista sin decir “lo hice con un framework”.
+6. Licencia del proyecto: MIT (ver `LICENSE` en la raíz).
