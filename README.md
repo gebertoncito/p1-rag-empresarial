@@ -11,7 +11,7 @@ Asistente interno de documentación con recuperación aumentada, citas verificab
 | 1. Definición del problema | Completada y aprobada |
 | 2. Requisitos | Completada y aprobada |
 | 3. Arquitectura y diseño | Completada y aprobada |
-| 4. Seguridad y amenazas | Pendiente |
+| 4. Seguridad y amenazas | Completada — pendiente de aprobación |
 | 5. Implementación | Pendiente |
 | 6. Calidad y evaluación | Pendiente |
 | 7. DevOps y MLOps | Pendiente |
@@ -59,6 +59,7 @@ Detalle: [ADR-001 — PostgreSQL + pgvector](docs/adr/ADR-001-postgresql-pgvecto
 - [Fase 3 — Arquitectura y diseño](docs/03-architecture.md)
 - [Modelo de datos](docs/03-data-model.md)
 - [Contrato de API](docs/03-api-contract.md)
+- [Fase 4 — Seguridad y amenazas](docs/04-security.md)
 - [ADRs](docs/README.md#architecture-decision-records)
 
 ## Stack
@@ -118,6 +119,7 @@ docker compose down -v
 - [Fase 3 — Arquitectura y diseño](docs/03-architecture.md)
 - [Fase 3 — Modelo de datos](docs/03-data-model.md)
 - [Fase 3 — Contrato de API](docs/03-api-contract.md)
+- [Fase 4 — Seguridad y amenazas](docs/04-security.md)
 - [ADR-001 — PostgreSQL + pgvector](docs/adr/ADR-001-postgresql-pgvector.md)
 - [ADR-002 — Cola de ingesta](docs/adr/ADR-002-ingestion-queue.md)
 - [ADR-003 — Almacenamiento de documentos](docs/adr/ADR-003-document-storage.md)
@@ -125,6 +127,7 @@ docker compose down -v
 - [ADR-005 — Autenticación y sesión](docs/adr/ADR-005-auth-session.md)
 - [ADR-006 — Monolito modular](docs/adr/ADR-006-modular-monolith.md)
 - [ADR-007 — Chunking y evidencia](docs/adr/ADR-007-chunking-evidence.md)
+- [ADR-008 — Defensa contra prompt injection](docs/adr/ADR-008-prompt-injection.md)
 
 ## Estructura
 
@@ -139,12 +142,14 @@ p1-rag-empresarial/
       ADR-005-auth-session.md
       ADR-006-modular-monolith.md
       ADR-007-chunking-evidence.md
+      ADR-008-prompt-injection.md
     README.md
     01-problem-definition.md
     02-requirements.md
     03-architecture.md
     03-api-contract.md
     03-data-model.md
+    04-security.md
   infra/
     compose.yml
     init/
