@@ -9,7 +9,7 @@ Este directorio contiene las decisiones y artefactos del proyecto. La documentac
 | 1. Definición del problema | [01-problem-definition.md](01-problem-definition.md) | Completada y aprobada |
 | 2. Requisitos | [02-requirements.md](02-requirements.md) | Completada y aprobada |
 | 3. Arquitectura y diseño | [03-architecture.md](03-architecture.md) | Completada y aprobada |
-| 4. Seguridad y amenazas | [04-security.md](04-security.md) | Completada — pendiente de aprobación |
+| 4. Seguridad y amenazas | [04-security.md](04-security.md) | Completada y aprobada |
 | 5. Implementación | Pendiente | — |
 | 6. Calidad y evaluación | Pendiente | — |
 | 7. DevOps y MLOps | Pendiente | — |
@@ -29,7 +29,7 @@ Este directorio contiene las decisiones y artefactos del proyecto. La documentac
 | [ADR-005](adr/ADR-005-auth-session.md) | JWT corto + refresh rotativo | Aceptado |
 | [ADR-006](adr/ADR-006-modular-monolith.md) | Monolito modular con worker | Aceptado |
 | [ADR-007](adr/ADR-007-chunking-evidence.md) | Chunking estructural y evidence gate | Aceptado |
-| [ADR-008](adr/ADR-008-prompt-injection.md) | Defensa estructural contra prompt injection | Propuesto |
+| [ADR-008](adr/ADR-008-prompt-injection.md) | Defensa estructural contra prompt injection | Aceptado |
 
 ## Artefactos de Fase 3
 

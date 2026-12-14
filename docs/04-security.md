@@ -1,6 +1,6 @@
 # Seguridad y modelo de amenazas — Fase 4
 
-> **Estado:** propuesta para revisión y cierre — 2026-12-14
+> **Estado:** aprobada — 2026-12-14
 > **Alcance:** diseño de seguridad del MVP; no incluye implementación
 > **Fuente:** [`02-requirements.md`](02-requirements.md), [`03-architecture.md`](03-architecture.md), [`03-data-model.md`](03-data-model.md), [`03-api-contract.md`](03-api-contract.md)
 
@@ -999,6 +999,8 @@ No se usa para “entrenar” el prompt; se usa para regresión.
 ---
 
 ## 18. Criterios de aceptación de seguridad
+
+> **Nota de cierre:** estos criterios corresponden a la implementación y se verifican en las Fases 5–8. El cierre de Fase 4 aprueba el diseño, no declara controles ejecutados ni pruebas superadas. Por eso las casillas permanecen sin marcar.
 
 - [ ] El modelo de amenazas cubre API, worker, BD, volumen, LLM, UI y CI.
 - [ ] Cada endpoint tiene autenticación, rol y regla de recurso.

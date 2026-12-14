@@ -11,7 +11,7 @@ Asistente interno de documentación con recuperación aumentada, citas verificab
 | 1. Definición del problema | Completada y aprobada |
 | 2. Requisitos | Completada y aprobada |
 | 3. Arquitectura y diseño | Completada y aprobada |
-| 4. Seguridad y amenazas | Completada — pendiente de aprobación |
+| 4. Seguridad y amenazas | Completada y aprobada |
 | 5. Implementación | Pendiente |
 | 6. Calidad y evaluación | Pendiente |
 | 7. DevOps y MLOps | Pendiente |
