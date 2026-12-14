@@ -1,6 +1,6 @@
 # ADR-006 — Monolito modular con worker separado
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado — 2026-12-14
 - **Fecha:** 2026-12-14
 - **Proyecto:** P1 — Asistente RAG empresarial
 - **Decisores:** Tech Lead + usuario

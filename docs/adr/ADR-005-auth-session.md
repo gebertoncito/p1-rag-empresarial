@@ -1,6 +1,6 @@
 # ADR-005 — Sesión JWT corta + refresh rotativo en cookie
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado — 2026-12-14
 - **Fecha:** 2026-12-14
 - **Proyecto:** P1 — Asistente RAG empresarial
 - **Decisores:** Tech Lead + usuario

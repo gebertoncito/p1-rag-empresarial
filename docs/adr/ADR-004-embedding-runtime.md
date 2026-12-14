@@ -1,6 +1,6 @@
 # ADR-004 — Embeddings locales en proceso con modelo pequeño
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado — 2026-12-14
 - **Fecha:** 2026-12-14
 - **Proyecto:** P1 — Asistente RAG empresarial
 - **Decisores:** Tech Lead + usuario

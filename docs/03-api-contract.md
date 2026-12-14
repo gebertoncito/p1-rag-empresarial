@@ -1,6 +1,6 @@
 # Contrato de API — Fase 3
 
-> **Estado:** propuesta para revisión y cierre — 2026-12-14  
+> **Estado:** aprobado — 2026-12-14\
 > **Base URL:** `/api/v1`  
 > **Formato:** JSON UTF-8, salvo subida multipart  
 > **Fuente:** [`02-requirements.md`](02-requirements.md)
@@ -723,11 +723,11 @@ En Fase 5 se implementan:
 
 ## 11. Criterios de aceptación del contrato
 
-- [ ] Todos los endpoints de Fase 2 están cubiertos.
-- [ ] Cada endpoint tiene rol, request, response y errores.
-- [ ] El envelope de error es uniforme.
-- [ ] La paginación y los límites son explícitos.
-- [ ] La autenticación y el refresh están definidos.
-- [ ] Los códigos de error no filtran información interna.
-- [ ] Los ejemplos son consistentes con el modelo de datos.
-- [ ] El contrato puede implementarse en FastAPI sin decisiones ambiguas.
+- [x] Todos los endpoints de Fase 2 están cubiertos.
+- [x] Cada endpoint tiene rol, request, response y errores.
+- [x] El envelope de error es uniforme.
+- [x] La paginación y los límites son explícitos.
+- [x] La autenticación y el refresh están definidos.
+- [x] Los códigos de error no filtran información interna.
+- [x] Los ejemplos son consistentes con el modelo de datos.
+- [x] El contrato puede implementarse en FastAPI sin decisiones ambiguas.

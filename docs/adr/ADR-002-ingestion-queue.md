@@ -1,6 +1,6 @@
 # ADR-002 — Cola de ingesta durable en PostgreSQL
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado — 2026-12-14
 - **Fecha:** 2026-12-14
 - **Proyecto:** P1 — Asistente RAG empresarial
 - **Decisores:** Tech Lead + usuario

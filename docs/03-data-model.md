@@ -1,6 +1,6 @@
 # Modelo de datos — Fase 3
 
-> **Estado:** propuesta para revisión y cierre — 2026-12-14  
+> **Estado:** aprobado — 2026-12-14\
 > **Proyecto:** P1 — Asistente RAG empresarial  
 > **Motor:** PostgreSQL 18 + pgvector 1.0.0  
 > **Fuente:** [`02-requirements.md`](02-requirements.md)
@@ -693,13 +693,13 @@ La primera migración se crea en Fase 5. Esta fase solo fija el diseño.
 
 ## 10. Criterios de aceptación del modelo
 
-- [ ] Todas las tablas tienen PK UUID y timestamps UTC.
-- [ ] `allowed_roles` es el único enforcement de contenido.
-- [ ] La ACL se aplica antes del `LIMIT`.
-- [ ] Los chunks guardan modelo y versión de embedding.
-- [ ] Hay un solo job activo por documento.
-- [ ] La reindexación no deja el documento invisible.
-- [ ] Las citas guardan instantánea y se revalidan al leer.
-- [ ] La auditoría no contiene contenido sensible.
-- [ ] Los índices cubren ACL, vector, full-text y polling.
-- [ ] Las migraciones están ordenadas y son reproducibles.
+- [x] Todas las tablas tienen PK UUID y timestamps UTC.
+- [x] `allowed_roles` es el único enforcement de contenido.
+- [x] La ACL se aplica antes del `LIMIT`.
+- [x] Los chunks guardan modelo y versión de embedding.
+- [x] Hay un solo job activo por documento.
+- [x] La reindexación no deja el documento invisible.
+- [x] Las citas guardan instantánea y se revalidan al leer.
+- [x] La auditoría no contiene contenido sensible.
+- [x] Los índices cubren ACL, vector, full-text y polling.
+- [x] Las migraciones están ordenadas y son reproducibles.

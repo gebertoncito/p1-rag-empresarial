@@ -1,6 +1,6 @@
 # Fase 3 — Arquitectura y diseño
 
-> **Estado:** propuesta para revisión y cierre — 2026-12-14  
+> **Estado:** aprobada — 2026-12-14\
 > **Proyecto:** P1 — Asistente RAG empresarial  
 > **Fuente de verdad:** [`02-requirements.md`](02-requirements.md)  
 > **Alcance:** diseño; no se escribe código de negocio en esta fase.
@@ -976,18 +976,18 @@ Los targets son objetivos; no se presentan como resultados hasta medirlos.
 
 ## 21. Criterios de aceptación de Fase 3
 
-- [ ] Diagramas de contexto, contenedores y componentes revisados.
-- [ ] Estructura del repositorio y regla de dependencias definidas.
-- [ ] Modelo de datos con tablas, enums, FKs, índices y reglas de retención.
-- [ ] Contrato de API con endpoints, errores, paginación y ejemplos.
-- [ ] ADR-002 a ADR-007 documentados con alternativas y condiciones de revisión.
-- [ ] ACL en SQL antes del `LIMIT` especificada.
-- [ ] Ingesta asíncrona, idempotente y reindexación atómica especificadas.
-- [ ] Chunking y embeddings con estrategia de versionado.
-- [ ] Evidence gate y validación de citas especificados.
-- [ ] Seguridad, fallos, observabilidad y despliegue documentados.
-- [ ] Riesgos y límites declarados sin prometer resultados no medidos.
-- [ ] Sin código de negocio en esta fase.
+- [x] Diagramas de contexto, contenedores y componentes revisados.
+- [x] Estructura del repositorio y regla de dependencias definidas.
+- [x] Modelo de datos con tablas, enums, FKs, índices y reglas de retención.
+- [x] Contrato de API con endpoints, errores, paginación y ejemplos.
+- [x] ADR-002 a ADR-007 documentados con alternativas y condiciones de revisión.
+- [x] ACL en SQL antes del `LIMIT` especificada.
+- [x] Ingesta asíncrona, idempotente y reindexación atómica especificadas.
+- [x] Chunking y embeddings con estrategia de versionado.
+- [x] Evidence gate y validación de citas especificados.
+- [x] Seguridad, fallos, observabilidad y despliegue documentados.
+- [x] Riesgos y límites declarados sin prometer resultados no medidos.
+- [x] Sin código de negocio en esta fase.
 
 ---
 

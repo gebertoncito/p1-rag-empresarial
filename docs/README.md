@@ -8,7 +8,7 @@ Este directorio contiene las decisiones y artefactos del proyecto. La documentac
 |---|---|---|
 | 1. Definición del problema | [01-problem-definition.md](01-problem-definition.md) | Completada y aprobada |
 | 2. Requisitos | [02-requirements.md](02-requirements.md) | Completada y aprobada |
-| 3. Arquitectura y diseño | [03-architecture.md](03-architecture.md) | Completada — pendiente de aprobación |
+| 3. Arquitectura y diseño | [03-architecture.md](03-architecture.md) | Completada y aprobada |
 | 4. Seguridad y amenazas | Pendiente | — |
 | 5. Implementación | Pendiente | — |
 | 6. Calidad y evaluación | Pendiente | — |
@@ -23,12 +23,12 @@ Este directorio contiene las decisiones y artefactos del proyecto. La documentac
 | ADR | Decisión | Estado |
 |---|---|---|
 | [ADR-001](adr/ADR-001-postgresql-pgvector.md) | PostgreSQL + pgvector como almacén vectorial | Aceptado |
-| [ADR-002](adr/ADR-002-ingestion-queue.md) | Cola de ingesta durable en PostgreSQL | Propuesto |
-| [ADR-003](adr/ADR-003-document-storage.md) | Almacenamiento local tras interfaz | Propuesto |
-| [ADR-004](adr/ADR-004-embedding-runtime.md) | Embeddings locales en proceso | Propuesto |
-| [ADR-005](adr/ADR-005-auth-session.md) | JWT corto + refresh rotativo | Propuesto |
-| [ADR-006](adr/ADR-006-modular-monolith.md) | Monolito modular con worker | Propuesto |
-| [ADR-007](adr/ADR-007-chunking-evidence.md) | Chunking estructural y evidence gate | Propuesto |
+| [ADR-002](adr/ADR-002-ingestion-queue.md) | Cola de ingesta durable en PostgreSQL | Aceptado |
+| [ADR-003](adr/ADR-003-document-storage.md) | Almacenamiento local tras interfaz | Aceptado |
+| [ADR-004](adr/ADR-004-embedding-runtime.md) | Embeddings locales en proceso | Aceptado |
+| [ADR-005](adr/ADR-005-auth-session.md) | JWT corto + refresh rotativo | Aceptado |
+| [ADR-006](adr/ADR-006-modular-monolith.md) | Monolito modular con worker | Aceptado |
+| [ADR-007](adr/ADR-007-chunking-evidence.md) | Chunking estructural y evidence gate | Aceptado |
 
 ## Artefactos de Fase 3
 

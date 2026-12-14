@@ -10,7 +10,7 @@ Asistente interno de documentación con recuperación aumentada, citas verificab
 |---|---|
 | 1. Definición del problema | Completada y aprobada |
 | 2. Requisitos | Completada y aprobada |
-| 3. Arquitectura y diseño | Completada — pendiente de aprobación |
+| 3. Arquitectura y diseño | Completada y aprobada |
 | 4. Seguridad y amenazas | Pendiente |
 | 5. Implementación | Pendiente |
 | 6. Calidad y evaluación | Pendiente |
