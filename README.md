@@ -10,7 +10,7 @@ Asistente interno de documentación con recuperación aumentada, citas verificab
 |---|---|
 | 1. Definición del problema | Completada y aprobada |
 | 2. Requisitos | Completada y aprobada |
-| 3. Arquitectura y diseño | Pendiente |
+| 3. Arquitectura y diseño | Completada — pendiente de aprobación |
 | 4. Seguridad y amenazas | Pendiente |
 | 5. Implementación | Pendiente |
 | 6. Calidad y evaluación | Pendiente |
@@ -47,8 +47,19 @@ No incluye OCR, SSO, multi-tenant, conectores a Confluence/SharePoint, fine-tuni
 | Embeddings locales | Evitar enviar documentos a terceros |
 | ACL en SQL | Nunca recuperar y filtrar después |
 | Sin fine-tuning | RAG maneja conocimiento cambiante y permisos |
+| Monolito modular + worker | Simplicidad sin bloquear la ingesta |
+| Cola de ingesta en PostgreSQL | Sin Redis en el MVP; jobs durables y observables |
+| Archivos en volumen local | Con interfaz para migrar a S3/MinIO |
+| Embeddings locales en proceso | Coste 0 y privacidad por defecto |
 
 Detalle: [ADR-001 — PostgreSQL + pgvector](docs/adr/ADR-001-postgresql-pgvector.md).
+
+## Arquitectura
+
+- [Fase 3 — Arquitectura y diseño](docs/03-architecture.md)
+- [Modelo de datos](docs/03-data-model.md)
+- [Contrato de API](docs/03-api-contract.md)
+- [ADRs](docs/README.md#architecture-decision-records)
 
 ## Stack
 
@@ -104,7 +115,16 @@ docker compose down -v
 - [Índice de documentación](docs/README.md)
 - [Fase 1 — Definición del problema](docs/01-problem-definition.md)
 - [Fase 2 — Requisitos](docs/02-requirements.md)
+- [Fase 3 — Arquitectura y diseño](docs/03-architecture.md)
+- [Fase 3 — Modelo de datos](docs/03-data-model.md)
+- [Fase 3 — Contrato de API](docs/03-api-contract.md)
 - [ADR-001 — PostgreSQL + pgvector](docs/adr/ADR-001-postgresql-pgvector.md)
+- [ADR-002 — Cola de ingesta](docs/adr/ADR-002-ingestion-queue.md)
+- [ADR-003 — Almacenamiento de documentos](docs/adr/ADR-003-document-storage.md)
+- [ADR-004 — Embeddings](docs/adr/ADR-004-embedding-runtime.md)
+- [ADR-005 — Autenticación y sesión](docs/adr/ADR-005-auth-session.md)
+- [ADR-006 — Monolito modular](docs/adr/ADR-006-modular-monolith.md)
+- [ADR-007 — Chunking y evidencia](docs/adr/ADR-007-chunking-evidence.md)
 
 ## Estructura
 
@@ -112,9 +132,19 @@ docker compose down -v
 p1-rag-empresarial/
   docs/
     adr/
+      ADR-001-postgresql-pgvector.md
+      ADR-002-ingestion-queue.md
+      ADR-003-document-storage.md
+      ADR-004-embedding-runtime.md
+      ADR-005-auth-session.md
+      ADR-006-modular-monolith.md
+      ADR-007-chunking-evidence.md
     README.md
     01-problem-definition.md
     02-requirements.md
+    03-architecture.md
+    03-api-contract.md
+    03-data-model.md
   infra/
     compose.yml
     init/
@@ -125,7 +155,7 @@ p1-rag-empresarial/
   README.md
 ```
 
-La estructura de `app/`, `tests/`, `eval/` y `web/` se creará en la Fase 5, después de cerrar requisitos y arquitectura.
+La estructura de `backend/`, `web/`, `tests/` y `eval/` está definida en la arquitectura y se crea en la Fase 5.
 
 ## Seguridad
 
