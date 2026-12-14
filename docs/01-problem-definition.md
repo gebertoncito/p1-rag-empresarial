@@ -378,7 +378,60 @@ El set se congela antes de ajustar el retrieval. Se usan 40 casos para desarroll
 
 ---
 
-## 12. Glosario
+## 12. Revisión de la fase
+
+### Preguntas de comprensión
+
+1. ¿Por qué RAG es mejor que fine-tuning para documentación que cambia y tiene permisos?
+2. ¿Por qué el filtro de ACL debe ir en la consulta SQL y no después de recuperar?
+3. ¿Qué mide `Recall@5` y qué no mide?
+4. ¿Por qué el set de evaluación se congela antes de ajustar el retrieval?
+5. ¿Qué riesgo tiene usar un modelo local de 3B para responder?
+6. ¿Por qué no usamos una base vectorial dedicada en este MVP?
+7. ¿Qué significa que una cita sea válida?
+8. ¿Qué diferencia hay entre “respuesta plausible” y “respuesta correcta”?
+9. ¿Qué es prompt injection en el contexto de documentos?
+10. ¿Qué condición haría que revisáramos ADR-001?
+
+### Errores frecuentes
+
+- Recuperar todos los fragmentos y filtrar permisos en Python.
+- Evaluar con las mismas preguntas que se usaron para tunear.
+- Confundir una respuesta fluida con una respuesta fundamentada.
+- Añadir un framework de orquestación sin entender el pipeline.
+- Indexar documentos sin metadata de ACL.
+- Meter documentos completos en el prompt “porque cabe”.
+- Medir latencia sin carga ni percentiles.
+- Afirmar ahorros de negocio sin un piloto.
+
+### Ejercicios
+
+1. Escribe 5 preguntas answerable y 3 unanswerable para el dominio de soporte.
+2. Calcula el coste del problema con tus propios supuestos y explica qué cambia.
+3. Diseña un caso de prompt injection embebido en un documento y explica cómo lo detectarías.
+4. Propón una regla ACL para un documento de precios que solo debe ver `cs_manager` y `admin`.
+5. Lee ADR-001 y añade una condición de revisión que no esté en el documento.
+6. Explica en 5 líneas por qué `Recall@5` no garantiza una buena respuesta.
+
+### Conocimientos adquiridos
+
+- Definir un problema de IA con usuarios, límites y KPIs medibles.
+- Distinguir RAG de fine-tuning y justificar la elección.
+- Diseñar ACL a nivel de documento y aplicarlas antes de recuperar.
+- Definir un set de evaluación antes de implementar.
+- Documentar una decisión arquitectónica con alternativas y consecuencias.
+- Reconocer que un LLM local tiene límites de calidad y latencia.
+
+### Relación con puestos reales
+
+- **Backend + IA:** definir contratos, permisos, evaluación y operación, no solo prompts.
+- **AI Engineer:** justificar retrieval, chunking, embeddings y métricas.
+- **Tech Lead:** cerrar alcance, gestionar riesgos y evitar complejidad innecesaria.
+- **Entrevista:** poder explicar por qué PostgreSQL + pgvector, por qué RAG y cómo se demuestra que el sistema no filtra datos.
+
+---
+
+## 13. Glosario
 
 - **RAG:** Retrieval-Augmented Generation; recuperar evidencia y usarla para generar.
 - **Chunk:** fragmento de documento indexado y recuperable.
