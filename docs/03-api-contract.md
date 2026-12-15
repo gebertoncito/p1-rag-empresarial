@@ -209,8 +209,10 @@ Location: /api/v1/documents/7d2c1f5e-8a3b-4c6d-9e0f-1a2b3c4d5e6f
 | 403 | `FORBIDDEN` | Rol sin permiso |
 | 409 | `DUPLICATE_DOCUMENT` | SHA-256 existente; incluye `details.existing_id` |
 | 413 | `FILE_TOO_LARGE` | > 20 MB |
-| 422 | `UNSUPPORTED_DOCUMENT` | Firma/extensión no soportada |
-| 422 | `NO_TEXT_EXTRACTED` | PDF sin texto (no OCR) |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Extensión o tipo de archivo no soportado |
+| 422 | `INVALID_DOCUMENT` | Firma real inválida o contenido corrupto |
+
+La extracción es asíncrona. Un PDF válido sin texto extraíble se acepta con `202`; el worker marca el documento como `failed` con `error_code = "NO_EXTRACTABLE_TEXT"` y no crea chunks. No se devuelve `NO_TEXT_EXTRACTED` en la subida.
 
 ### 3.2 `GET /documents`
 
@@ -718,6 +720,8 @@ En Fase 5 se implementan:
 | `redacted` en citas históricas | Propuesto | Fase 4/5 |
 | Rate limit por usuario/IP | En memoria en MVP | Si hay varias réplicas |
 | OpenAPI generado vs design-first | Generado desde FastAPI | Fase 5 |
+| Subida: `415` para tipo no soportado, `422` para contenido inválido | Resuelto | Fase 5 |
+| PDF sin texto: `202` y luego `failed NO_EXTRACTABLE_TEXT` | Resuelto | Fase 5 |
 
 ---
 

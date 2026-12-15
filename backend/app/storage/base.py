@@ -1,0 +1,13 @@
+from __future__ import annotations
+
+from typing import BinaryIO, Protocol
+
+
+class DocumentStorage(Protocol):
+    def save(self, key: str, source: BinaryIO) -> None: ...
+
+    def open(self, key: str) -> BinaryIO: ...
+
+    def delete(self, key: str) -> None: ...
+
+    def exists(self, key: str) -> bool: ...

@@ -680,7 +680,7 @@ La IP se toma del socket o de un proxy de confianza configurado explícitamente.
 | 11 | Guardar original con clave opaca | `500` sanitizado |
 | 12 | Insertar documento + job en transacción | `500` + limpieza |
 
-**Inconsistencia detectada:** el contrato aprobado usa `422 UNSUPPORTED_DOCUMENT` para firma/extensión, mientras DOC-03 pide `415` para tipo no soportado. Además, `422 NO_TEXT_EXTRACTED` se plantea en la subida, pero la extracción ocurre en el worker. Se resuelve en Fase 5: `415` para tipo no soportado, `422` para archivo corrupto o inválido, y `202` + `failed NO_EXTRACTABLE_TEXT` para PDF sin texto. Queda registrado en decisiones abiertas.
+**Inconsistencia resuelta en Fase 5:** el contrato aprobado usaba `422 UNSUPPORTED_DOCUMENT` para firma/extensión, mientras DOC-02/DOC-03 piden `415` para tipo no soportado. Se adopta `415 UNSUPPORTED_MEDIA_TYPE` para extensión/tipo no soportado, `422 INVALID_DOCUMENT` para archivo corrupto o firma inválida, y `202` + `failed NO_EXTRACTABLE_TEXT` para PDF sin texto, ya que la extracción ocurre en el worker.
 
 ### 12.2 Reglas de archivo
 
@@ -1054,8 +1054,8 @@ No se usa para “entrenar” el prompt; se usa para regresión.
 
 | Decisión | Postura actual | Cuándo se cierra |
 |---|---|---|
-| `415` vs `422` para tipo no soportado | Unificar en `415`; `422` para contenido inválido | Fase 5, antes de implementar |
-| `NO_TEXT_EXTRACTED` síncrono vs asíncrono | Asíncrono: `202` y luego `failed` | Fase 5 |
+| `415` vs `422` para tipo no soportado | Resuelto: `415` para tipo/extensión; `422` para contenido inválido | Fase 5 |
+| `NO_TEXT_EXTRACTED` síncrono vs asíncrono | Resuelto: asíncrono, `202` y luego `failed NO_EXTRACTABLE_TEXT` | Fase 5 |
 | RLS como defensa adicional | No en MVP; ACL en aplicación | Si hay evidencia o requisito |
 | Antivirus/ClamAV | No en MVP; límites y worker aislado | Si se aceptan archivos de terceros |
 | Rate limit distribuido | En memoria, un solo proceso | Si hay varias réplicas |

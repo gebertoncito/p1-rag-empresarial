@@ -507,7 +507,7 @@ sequenceDiagram
 | TXT | decodificación UTF-8 | Rechazar binario o texto no decodificable |
 | Markdown | parser de texto | Preservar encabezados como secciones |
 
-No hay OCR en el MVP. Un PDF escaneado sin capa de texto se rechaza con `UNSUPPORTED_DOCUMENT` o `NO_TEXT_EXTRACTED`.
+No hay OCR en el MVP. Un PDF escaneado sin capa de texto se acepta con `202` y el worker lo marca como `failed` con `NO_EXTRACTABLE_TEXT`; no se crean chunks.
 
 ### 9.2 Chunking inicial
 
@@ -702,7 +702,8 @@ Reglas transversales:
 | 409 | `DUPLICATE_DOCUMENT` | SHA-256 ya existe |
 | 409 | `INGESTION_IN_PROGRESS` | Ya hay un job activo |
 | 413 | `FILE_TOO_LARGE` | Supera 20 MB |
-| 422 | `UNSUPPORTED_DOCUMENT` | Formato/firma no soportado |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Extensión o tipo no soportado |
+| 422 | `INVALID_DOCUMENT` | Firma inválida o contenido corrupto |
 | 429 | `RATE_LIMITED` | Límite de login o consulta |
 | 502 | `CITATION_INVALID` | Citas no verificables tras reintento |
 | 503 | `LLM_UNAVAILABLE` | Ollama caído o timeout |
