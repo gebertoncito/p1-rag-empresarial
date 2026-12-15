@@ -1,0 +1,62 @@
+name: backend
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:1.0.0-pg18-trixie
+        env:
+          POSTGRES_USER: rag
+          POSTGRES_PASSWORD: rag_dev_password
+          POSTGRES_DB: rag
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U rag -d rag"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      ENVIRONMENT: test
+      DATABASE_URL: postgresql+asyncpg://rag:rag_dev_password@localhost:5433/rag
+      JWT_SECRET: test-only-secret-that-is-long-enough-123456
+      IP_HASH_SALT: test-only-salt
+      SEED_PASSWORD: dev-password-12345
+      EMBEDDING_BACKEND: hashing
+      ENABLE_DOCS: "false"
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.15"
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --frozen --group dev
+      - name: Apply migrations
+        run: uv run alembic upgrade head
+      - name: Seed development users
+        run: uv run python -m app.scripts.seed
+      - name: Lint
+        run: uv run ruff check app tests
+      - name: Type check
+        run: uv run pyright app
+      - name: Tests and coverage
+        run: uv run pytest --cov=app --cov-report=term-missing --cov-fail-under=80

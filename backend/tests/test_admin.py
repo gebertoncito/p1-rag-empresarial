@@ -128,12 +128,11 @@ def test_role_change_revokes_access_and_refresh_tokens(
     assert stale.json()["code"] == "AUTH_REQUIRED"
 
     client.cookies.clear()
-    refreshed = client.post(
-        f"{API}/auth/refresh",
-        cookies={get_settings().refresh_cookie_name: refresh_token},
-    )
+    client.cookies.set(get_settings().refresh_cookie_name, refresh_token)
+    refreshed = client.post(f"{API}/auth/refresh")
     assert refreshed.status_code == 401
     assert refreshed.json()["code"] == "AUTH_REQUIRED"
+    client.cookies.clear()
 
     relogin = client.post(
         f"{API}/auth/login",

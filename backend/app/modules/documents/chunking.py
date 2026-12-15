@@ -34,10 +34,16 @@ def _split_sentences(text: str) -> list[str]:
 
 
 def _split_long(text: str, max_tokens: int) -> list[str]:
-    words = text.split()
-    if len(words) <= max_tokens:
+    tokens = list(_TOKEN_RE.finditer(text))
+    if len(tokens) <= max_tokens:
         return [text]
-    return [" ".join(words[i : i + max_tokens]) for i in range(0, len(words), max_tokens)]
+    pieces: list[str] = []
+    for start in range(0, len(tokens), max_tokens):
+        end = min(start + max_tokens, len(tokens))
+        piece = text[tokens[start].start() : tokens[end - 1].end()].strip()
+        if piece:
+            pieces.append(piece)
+    return pieces
 
 
 def _is_heading(block: str) -> bool:
@@ -90,7 +96,7 @@ def chunk_pages(
         tail_tokens = 0
         for text, page in reversed(current):
             size = count_tokens(text)
-            if tail and tail_tokens + size > overlap_tokens:
+            if tail_tokens + size > overlap_tokens:
                 break
             tail.append((text, page))
             tail_tokens += size
@@ -108,6 +114,12 @@ def chunk_pages(
                     size = count_tokens(piece)
                     if current and current_tokens + size > max_tokens:
                         flush()
+                        # El solape puede ocupar todo el presupuesto si el bloque
+                        # indivisible es grande; en ese caso se descarta para no
+                        # superar max_tokens.
+                        if current and current_tokens + size > max_tokens:
+                            current = []
+                            current_tokens = 0
                     if not current:
                         chunk_section = section
                     current.append((piece, page.page_number))

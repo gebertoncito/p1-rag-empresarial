@@ -5,8 +5,9 @@ import asyncio
 import os
 
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from app.core.db import SessionLocal
+from app.core.config import get_settings
 from app.core.security import hash_password, normalize_username
 from app.models import User, UserRole
 
@@ -20,25 +21,32 @@ DEFAULT_USERS = [
 
 
 async def seed(password: str) -> None:
-    async with SessionLocal() as session:
-        created = 0
-        for username, role in DEFAULT_USERS:
-            normalized = normalize_username(username)
-            existing = await session.scalar(
-                select(User).where(User.username == normalized)
-            )
-            if existing is not None:
-                continue
-            session.add(
-                User(
-                    username=normalized,
-                    password_hash=hash_password(password),
-                    role=role,
-                    is_active=True,
+    # Engine propio: el script es un proceso corto y así no comparte el pool
+    # global con la API ni con otros bucles de eventos (tests).
+    engine = create_async_engine(get_settings().database_url, pool_pre_ping=True)
+    factory = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+    try:
+        async with factory() as session:
+            created = 0
+            for username, role in DEFAULT_USERS:
+                normalized = normalize_username(username)
+                existing = await session.scalar(
+                    select(User).where(User.username == normalized)
                 )
-            )
-            created += 1
-        await session.commit()
+                if existing is not None:
+                    continue
+                session.add(
+                    User(
+                        username=normalized,
+                        password_hash=hash_password(password),
+                        role=role,
+                        is_active=True,
+                    )
+                )
+                created += 1
+            await session.commit()
+    finally:
+        await engine.dispose()
     print(f"Seed completado: {created} usuarios creados.")
 
 

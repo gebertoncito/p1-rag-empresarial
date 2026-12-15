@@ -27,7 +27,15 @@ def reset_rate_limiters() -> Iterator[None]:
 
 
 @pytest.fixture(scope="session", autouse=True)
-def isolated_documents() -> Iterator[None]:
+def isolated_documents(request: pytest.FixtureRequest) -> Iterator[None]:
+    # Los tests unitarios no deben depender de PostgreSQL: solo se limpia
+    # cuando la sesión incluye tests de integración.
+    def is_unit(item: pytest.Item) -> bool:
+        return "/tests/unit/" in str(item.path).replace("\\", "/")
+
+    if all(is_unit(item) for item in request.session.items):
+        yield
+        return
     cleanup_documents()
     yield
     cleanup_documents()
