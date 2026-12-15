@@ -110,12 +110,14 @@ def test_refresh_reuse_revokes_family(client: TestClient) -> None:
     assert client.post(f"{API}/auth/refresh").status_code == 200
     rotated = client.cookies.get(name)
 
+    client.cookies.clear()
     client.cookies.set(name, previous, path=f"{API}/auth")
     reused = client.post(f"{API}/auth/refresh")
 
     assert reused.status_code == 401
     assert reused.json()["code"] == "REFRESH_REUSED"
 
+    client.cookies.clear()
     client.cookies.set(name, rotated, path=f"{API}/auth")
     after_reuse = client.post(f"{API}/auth/refresh")
     assert after_reuse.status_code == 401

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import sys
 import uuid
 from datetime import UTC, datetime
 
@@ -91,6 +92,7 @@ def test_embedding_factory_requires_sentence_transformers(monkeypatch: pytest.Mo
         "get_settings",
         lambda: type("S", (), {"embedding_backend": "sentence_transformers"})(),
     )
+    monkeypatch.setitem(sys.modules, "sentence_transformers", None)
     get_embedding_provider.cache_clear()
 
     with pytest.raises(RuntimeError):

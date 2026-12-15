@@ -131,3 +131,14 @@ Ejecuta `uv sync --extra embeddings` o usa `EMBEDDING_BACKEND=hashing` solo para
 
 **`LLM_UNAVAILABLE`**  
 Comprueba `ollama list`, que `qwen2.5:3b` esté descargado y que `OLLAMA_BASE_URL` apunte al servicio.
+
+## Smoke test validado (Fase 5)
+
+Ejecución real sobre PostgreSQL + `sentence-transformers` + Ollama, sin dobles:
+
+1. `POST /documents` con un Markdown de política de devoluciones → `202`.
+2. `uv run python -m app.workers.ingest --once` → documento `indexed`, `chunks=1`, `page_count=1`.
+3. `POST /chat` con la pregunta "¿Cuántos días hay para devolver un producto?" → `200`, `status=answered`, respuesta `30` y 1 cita con título y página.
+4. `DELETE /documents/{id}` → `204`.
+
+Las citas se validan contra el texto del chunk recuperado; si el modelo devuelve una cita vacía, se deriva de la evidencia almacenada y nunca se inventa texto.

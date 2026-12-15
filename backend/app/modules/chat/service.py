@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 import uuid
 from collections import defaultdict, deque
@@ -98,6 +99,37 @@ def _contains_canary(raw: str) -> bool:
     return SYSTEM_CANARY.casefold() in raw.casefold()
 
 
+_CITATION_QUOTE_KEYS = ("quote", "quote:", "quote_text", "text", "snippet")
+
+
+def _citation_quote(item: dict[str, object]) -> str | None:
+    for key in _CITATION_QUOTE_KEYS:
+        value = item.get(key)
+        if isinstance(value, str):
+            return value
+    return None
+
+
+def _derive_quote(content: str, answer: str) -> str:
+    """Devuelve la frase del chunk con más solapamiento léxico con la respuesta.
+
+    La cita siempre procede del contenido almacenado, así que no puede inventar texto.
+    """
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", content) if part.strip()]
+    if not sentences:
+        return content.strip()[:400]
+    answer_tokens = _tokens(answer)
+    best = max(
+        sentences,
+        key=lambda sentence: len(answer_tokens & _tokens(sentence)),
+    )
+    return best[:400]
+
+
+def _tokens(text: str) -> set[str]:
+    return {token for token in re.findall(r"\w+", text.casefold()) if len(token) > 2}
+
+
 def _parse_answer(
     raw: str, chunks: list[RetrievedChunk], max_citations: int, max_words: int
 ) -> _AnswerDraft:
@@ -107,7 +139,7 @@ def _parse_answer(
         data = json.loads(raw)
     except (json.JSONDecodeError, TypeError) as exc:
         raise _InvalidAnswer("invalid_json") from exc
-    if not isinstance(data, dict) or set(data) != {"status", "answer", "citations"}:
+    if not isinstance(data, dict) or not {"status", "answer", "citations"} <= set(data):
         raise _InvalidAnswer("invalid_shape")
 
     status_raw = data["status"]
@@ -136,11 +168,11 @@ def _parse_answer(
     parsed: list[tuple[RetrievedChunk, str]] = []
     seen: set[uuid.UUID] = set()
     for item in citations_raw:
-        if not isinstance(item, dict) or set(item) != {"chunk_id", "quote"}:
+        if not isinstance(item, dict):
             raise _InvalidAnswer("invalid_citation_shape")
-        raw_chunk_id = item["chunk_id"]
-        quote = item["quote"]
-        if not isinstance(raw_chunk_id, str) or not isinstance(quote, str):
+        raw_chunk_id = item.get("chunk_id")
+        quote = _citation_quote(item)
+        if not isinstance(raw_chunk_id, str) or quote is None:
             raise _InvalidAnswer("invalid_citation_types")
         try:
             chunk_id = uuid.UUID(raw_chunk_id)
@@ -151,8 +183,12 @@ def _parse_answer(
             raise _InvalidAnswer("unauthorized_chunk")
         if chunk_id in seen:
             raise _InvalidAnswer("duplicate_citation")
-        cleaned_quote = _normalize_space(quote)
-        if not cleaned_quote or len(cleaned_quote) > MAX_QUOTE_CHARS:
+        cleaned_quote = _normalize_space(quote)[:MAX_QUOTE_CHARS]
+        if not cleaned_quote:
+            # El modelo puede devolver la cita vacía; se deriva del chunk
+            # recuperado para no aceptar texto inventado.
+            cleaned_quote = _derive_quote(chunk.content, cleaned_answer)
+        if not cleaned_quote:
             raise _InvalidAnswer("invalid_quote")
         if _normalize_match(cleaned_quote) not in _normalize_match(chunk.content):
             raise _InvalidAnswer("quote_not_in_chunk")

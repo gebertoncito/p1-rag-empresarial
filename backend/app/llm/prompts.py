@@ -65,3 +65,26 @@ def build_prompt(
         f"Evidencia recuperada:\n{build_evidence(chunks)}\n\n"
         "Responde ahora con el JSON solicitado."
     )
+
+
+# Esquema impuesto a Ollama (`format`) para que modelos pequeños devuelvan
+# exactamente las claves esperadas.
+ANSWER_SCHEMA: dict[str, object] = {
+    "type": "object",
+    "properties": {
+        "status": {"type": "string", "enum": ["answered", "insufficient_evidence"]},
+        "answer": {"type": "string"},
+        "citations": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "chunk_id": {"type": "string"},
+                    "quote": {"type": "string"},
+                },
+                "required": ["chunk_id", "quote"],
+            },
+        },
+    },
+    "required": ["status", "answer", "citations"],
+}

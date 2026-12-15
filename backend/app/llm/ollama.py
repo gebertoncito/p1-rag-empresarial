@@ -6,6 +6,7 @@ import httpx
 
 from app.core.config import get_settings
 from app.core.errors import AppError
+from app.llm.prompts import ANSWER_SCHEMA
 
 
 class OllamaLLM:
@@ -21,7 +22,7 @@ class OllamaLLM:
             "system": system,
             "prompt": prompt,
             "stream": False,
-            "format": "json",
+            "format": ANSWER_SCHEMA,
             "options": {"temperature": 0.1, "num_predict": 700},
         }
         try:
