@@ -16,7 +16,13 @@ from app.core.errors import AppError
 from app.embeddings import get_embedding_provider
 from app.llm.base import LLMProvider
 from app.llm.ollama import get_llm_provider
-from app.llm.prompts import STRICT_SUFFIX, SYSTEM_CANARY, SYSTEM_PROMPT, build_prompt
+from app.llm.prompts import (
+    STRICT_SUFFIX,
+    SYSTEM_CANARY,
+    SYSTEM_PROMPT,
+    build_prompt,
+    evidence_label,
+)
 from app.models import (
     Conversation,
     Message,
@@ -33,7 +39,7 @@ from app.modules.retrieval.service import (
 )
 from app.schemas import ChatResponse, CitationOut
 
-PROMPT_VERSION = "phase5-v1"
+PROMPT_VERSION = "phase5-v2"
 HISTORY_LIMIT = 6
 MAX_LLM_OUTPUT_CHARS = 20000
 MAX_QUOTE_CHARS = 4000
@@ -165,6 +171,9 @@ def _parse_answer(
         raise _InvalidAnswer("invalid_citation_count")
 
     by_id = {chunk.chunk_id: chunk for chunk in chunks}
+    by_label = {
+        evidence_label(index): chunk for index, chunk in enumerate(chunks, start=1)
+    }
     parsed: list[tuple[RetrievedChunk, str]] = []
     seen: set[uuid.UUID] = set()
     for item in citations_raw:
@@ -175,12 +184,22 @@ def _parse_answer(
         if not isinstance(raw_chunk_id, str) or quote is None:
             raise _InvalidAnswer("invalid_citation_types")
         try:
-            chunk_id = uuid.UUID(raw_chunk_id)
-        except ValueError as exc:
-            raise _InvalidAnswer("invalid_chunk_id") from exc
-        chunk = by_id.get(chunk_id)
-        if chunk is None:
-            raise _InvalidAnswer("unauthorized_chunk")
+            parsed_id: uuid.UUID | None = uuid.UUID(raw_chunk_id)
+        except ValueError:
+            parsed_id = None
+        if parsed_id is not None:
+            chunk_id = parsed_id
+            chunk = by_id.get(chunk_id)
+            if chunk is None:
+                raise _InvalidAnswer("unauthorized_chunk")
+        else:
+            # El prompt presenta la evidencia con etiquetas cortas (S1, S2, ...)
+            # porque el modelo local no copia UUID fiables. La etiqueta solo
+            # resuelve a fragmentos ya recuperados y autorizados.
+            chunk = by_label.get(raw_chunk_id.strip().upper())
+            if chunk is None:
+                raise _InvalidAnswer("invalid_chunk_id")
+            chunk_id = chunk.chunk_id
         if chunk_id in seen:
             raise _InvalidAnswer("duplicate_citation")
         cleaned_quote = _normalize_space(quote)[:MAX_QUOTE_CHARS]

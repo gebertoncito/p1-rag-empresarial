@@ -180,6 +180,66 @@ def test_chat_with_valid_citation_persists_conversation(
     assert "answer" not in metadata
 
 
+def test_chat_accepts_short_evidence_label(
+    client: TestClient,
+    user_factory: Callable[..., dict[str, Any]],
+    indexed_document: dict[str, str],
+    fake_llm: Callable[[list[str]], FakeLLM],
+) -> None:
+    user = user_factory()
+    provider = fake_llm([_payload("S1")])
+
+    response = _ask(client, user["headers"], "devolución")
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["status"] == "answered"
+    assert len(body["citations"]) == 1
+    citation = body["citations"][0]
+    # La etiqueta S1 resuelve al fragmento recuperado en primera posición; su
+    # UUID canónico se persiste y se devuelve en la respuesta.
+    assert uuid.UUID(citation["chunk_id"])
+    assert citation["snippet"]
+    assert "devolución" in citation["snippet"].casefold()
+    assert len(provider.calls) == 1
+    assert '<evidence id="S1"' in provider.calls[0]["prompt"]
+
+    detail = client.get(
+        f"{API}/conversations/{body['conversation_id']}", headers=user["headers"]
+    )
+    assert detail.status_code == 200, detail.text
+    stored = detail.json()["messages"][1]["citations"][0]
+    assert stored["chunk_id"] == citation["chunk_id"]
+
+
+def test_chat_rejects_unknown_evidence_label_after_retry(
+    client: TestClient,
+    user_factory: Callable[..., dict[str, Any]],
+    admin_headers: dict[str, str],
+    indexed_document: dict[str, str],
+    fake_llm: Callable[[list[str]], FakeLLM],
+) -> None:
+    user = user_factory()
+    provider = fake_llm([_payload("S9"), _payload("S9")])
+
+    response = _ask(client, user["headers"], "devolución")
+    assert response.status_code == 502
+    assert response.json()["code"] == "CITATION_INVALID"
+    assert len(provider.calls) == 2
+
+    audit = client.get(
+        f"{API}/audit",
+        headers=admin_headers,
+        params={
+            "actor_id": user["id"],
+            "action": "chat.queried",
+            "outcome": "failure",
+        },
+    )
+    assert audit.status_code == 200, audit.text
+    reasons = [item["metadata"].get("reason") for item in audit.json()["items"]]
+    assert "invalid_chunk_id" in reasons
+
+
 def test_chat_without_evidence_does_not_call_llm(
     client: TestClient,
     user_factory: Callable[..., dict[str, Any]],
