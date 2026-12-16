@@ -12,7 +12,7 @@ Asistente interno de documentación con recuperación aumentada, citas verificab
 | 2. Requisitos | Completada y aprobada |
 | 3. Arquitectura y diseño | Completada y aprobada |
 | 4. Seguridad y amenazas | Completada y aprobada |
-| 5. Implementación | Pendiente |
+| 5. Implementación | Implementada; pendiente de revisión |
 | 6. Calidad y evaluación | Pendiente |
 | 7. DevOps y MLOps | Pendiente |
 | 8. Observabilidad | Pendiente |
@@ -110,6 +110,28 @@ Para borrar también los datos locales:
 ```powershell
 docker compose down -v
 ```
+
+## Puesta en marcha de la aplicación
+
+Backend y worker (terminales separadas, desde `backend/`):
+
+```powershell
+uv sync --group dev
+uv sync --extra embeddings
+uv run alembic upgrade head
+uv run python -m app.scripts.seed
+uv run uvicorn app.main:app --reload --port 8000
+uv run python -m app.workers.ingest --once
+```
+
+Frontend (desde `frontend/`):
+
+```powershell
+npm install
+npm run dev
+```
+
+La UI queda en `http://localhost:3000` y habla con el backend mediante un rewrite interno en `/api/v1`. Instrucciones detalladas, usuarios de prueba y flujo de verificación en [`backend/README.md`](backend/README.md) y [`frontend/README.md`](frontend/README.md).
 
 ## Documentación
 
