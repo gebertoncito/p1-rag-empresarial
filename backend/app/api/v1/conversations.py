@@ -29,9 +29,7 @@ async def list_conversations(
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> ConversationList:
-    return await service.list_conversations(
-        session, user=user, limit=limit, offset=offset
-    )
+    return await service.list_conversations(session, user=user, limit=limit, offset=offset)
 
 
 @router.get("/{conversation_id}", response_model=ConversationOut)
@@ -40,9 +38,7 @@ async def get_conversation(
     session: DbSession,
     user: Annotated[User, Depends(_conversations_guard)],
 ) -> ConversationOut:
-    return await service.get_conversation(
-        session, conversation_id=conversation_id, user=user
-    )
+    return await service.get_conversation(session, conversation_id=conversation_id, user=user)
 
 
 @router.delete("/{conversation_id}", status_code=status.HTTP_204_NO_CONTENT)

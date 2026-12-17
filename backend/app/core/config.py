@@ -21,6 +21,10 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_minutes: int = 15
     refresh_token_days: int = 7
+    # Ventana de gracia para peticiones simultáneas con el mismo token recién
+    # rotado (varias pestañas, StrictMode). Fuera de ella, reutilizar un token
+    # rotado revoca toda la familia.
+    refresh_reuse_grace_seconds: float = 10.0
     refresh_cookie_name: str = "refresh_token"
     refresh_cookie_secure: bool = False
     ip_hash_salt: str = "dev-only-ip-salt-change-me"
@@ -47,8 +51,10 @@ class Settings(BaseSettings):
     ollama_model: str = "qwen2.5:3b"
     llm_timeout_seconds: float = 60.0
 
-    evidence_min_vector_similarity: float = 0.70
-    evidence_min_fts_rank: float = 0.05
+    # Calibrado con `python -m app.scripts.calibrate_evidence` sobre
+    # `eval/evidence_gate.json` (e5-small): 0.82/0.005 da 28/29 aciertos.
+    evidence_min_vector_similarity: float = 0.82
+    evidence_min_fts_rank: float = 0.005
 
     login_rate_limit_ip: int = 5
     login_rate_limit_user: int = 20

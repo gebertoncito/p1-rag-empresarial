@@ -203,9 +203,7 @@ def test_chat_accepts_short_evidence_label(
     assert len(provider.calls) == 1
     assert '<evidence id="S1"' in provider.calls[0]["prompt"]
 
-    detail = client.get(
-        f"{API}/conversations/{body['conversation_id']}", headers=user["headers"]
-    )
+    detail = client.get(f"{API}/conversations/{body['conversation_id']}", headers=user["headers"])
     assert detail.status_code == 200, detail.text
     stored = detail.json()["messages"][1]["citations"][0]
     assert stored["chunk_id"] == citation["chunk_id"]
@@ -264,9 +262,7 @@ def test_chat_without_evidence_does_not_call_llm(
     assert messages[1]["content"] == ""
 
     events = get_audit_actions(body["conversation_id"])
-    insufficient = [
-        event for event in events if event["action"] == "chat.insufficient_evidence"
-    ]
+    insufficient = [event for event in events if event["action"] == "chat.insufficient_evidence"]
     assert len(insufficient) == 1
     assert insufficient[0]["metadata"]["reason"] == "no_evidence"
 
@@ -366,9 +362,7 @@ def test_conversations_are_isolated_between_users_and_can_be_deleted(
     conversation_id = created.json()["conversation_id"]
 
     assert (
-        client.get(
-            f"{API}/conversations/{conversation_id}", headers=other["headers"]
-        ).status_code
+        client.get(f"{API}/conversations/{conversation_id}", headers=other["headers"]).status_code
         == 404
     )
     assert (
@@ -394,9 +388,7 @@ def test_conversations_are_isolated_between_users_and_can_be_deleted(
         == 204
     )
     assert (
-        client.get(
-            f"{API}/conversations/{conversation_id}", headers=owner["headers"]
-        ).status_code
+        client.get(f"{API}/conversations/{conversation_id}", headers=owner["headers"]).status_code
         == 404
     )
 

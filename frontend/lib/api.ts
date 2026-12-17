@@ -83,13 +83,25 @@ function performFetch(
 
 let refreshInFlight: Promise<boolean> | null = null;
 
+function postRefresh(): Promise<Response> {
+  return fetch(`${API_BASE}/auth/refresh`, {
+    method: "POST",
+    credentials: "include",
+  });
+}
+
 export function refreshAccessToken(): Promise<boolean> {
   if (!refreshInFlight) {
-    refreshInFlight = fetch(`${API_BASE}/auth/refresh`, {
-      method: "POST",
-      credentials: "include",
-    })
-      .then(async (response) => {
+    refreshInFlight = (async () => {
+      try {
+        let response = await postRefresh();
+        // Otra pestaña pudo rotar la cookie justo antes de esta petición. El
+        // backend responde 401 dentro de un margen de gracia sin revocar la
+        // sesión; reintentamos una vez para recoger la cookie nueva.
+        if (response.status === 401) {
+          await new Promise((resolve) => setTimeout(resolve, 150));
+          response = await postRefresh();
+        }
         if (!response.ok) {
           setAccessToken(null);
           return false;
@@ -101,14 +113,13 @@ export function refreshAccessToken(): Promise<boolean> {
         }
         setAccessToken(data.access_token);
         return true;
-      })
-      .catch(() => {
+      } catch {
         setAccessToken(null);
         return false;
-      })
-      .finally(() => {
+      } finally {
         refreshInFlight = null;
-      });
+      }
+    })();
   }
   return refreshInFlight;
 }

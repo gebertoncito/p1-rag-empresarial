@@ -89,12 +89,16 @@ async def get_conversation(
     ).all()
     message_ids = [message.id for message in messages]
     citations = (
-        await session.scalars(
-            select(MessageCitation)
-            .where(MessageCitation.message_id.in_(message_ids))
-            .order_by(MessageCitation.rank)
-        )
-    ).all() if message_ids else []
+        (
+            await session.scalars(
+                select(MessageCitation)
+                .where(MessageCitation.message_id.in_(message_ids))
+                .order_by(MessageCitation.rank)
+            )
+        ).all()
+        if message_ids
+        else []
+    )
 
     chunk_ids = [citation.chunk_id for citation in citations if citation.chunk_id]
     accessible: dict[uuid.UUID, Document] = {}
@@ -185,9 +189,7 @@ async def delete_conversation(
     await session.commit()
 
 
-def history_for_prompt(
-    messages: list[Message], *, limit: int = 6
-) -> list[dict[str, str]]:
+def history_for_prompt(messages: list[Message], *, limit: int = 6) -> list[dict[str, str]]:
     recent = messages[-limit:]
     return [{"role": message.role.value, "content": message.content} for message in recent]
 

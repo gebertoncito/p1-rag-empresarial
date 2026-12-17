@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Button, Card, ErrorBanner, Field, Input, Spinner } from "@/components/ui";
 import { errorMessage } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { landingPathForRole } from "@/lib/labels";
 
 const DEMO_USERS = [
   ["ana.support", "Soporte"],
@@ -16,7 +17,7 @@ const DEMO_USERS = [
 ];
 
 export default function LoginPage() {
-  const { status, login } = useAuth();
+  const { status, user, login } = useAuth();
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -24,8 +25,10 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (status === "authenticated") router.replace("/chat");
-  }, [status, router]);
+    if (status === "authenticated" && user) {
+      router.replace(landingPathForRole(user.role));
+    }
+  }, [status, user, router]);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,8 +36,8 @@ export default function LoginPage() {
     setBusy(true);
     setError(null);
     try {
-      await login(username.trim(), password);
-      router.replace("/chat");
+      const loggedUser = await login(username.trim(), password);
+      router.replace(landingPathForRole(loggedUser.role));
     } catch (caught) {
       setError(errorMessage(caught));
     } finally {

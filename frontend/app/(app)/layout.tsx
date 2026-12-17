@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Button, Spinner } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { cx } from "@/lib/format";
-import { ROLE_SHORT_LABELS } from "@/lib/labels";
+import { ROLE_SHORT_LABELS, landingPathForRole } from "@/lib/labels";
 import type { UserRole } from "@/lib/types";
 
 const NAV_ITEMS: Array<{
@@ -43,6 +43,16 @@ export default function AppLayout({
     if (status === "anonymous") router.replace("/login");
   }, [status, router]);
 
+  useEffect(() => {
+    if (status !== "authenticated" || !user) return;
+    const allowed = NAV_ITEMS.some(
+      (item) =>
+        item.roles.includes(user.role) &&
+        (pathname === item.href || pathname.startsWith(`${item.href}/`)),
+    );
+    if (!allowed) router.replace(landingPathForRole(user.role));
+  }, [status, user, pathname, router]);
+
   if (status !== "authenticated" || !user) {
     return (
       <main className="flex min-h-screen items-center justify-center gap-3 text-sm text-slate-500">
@@ -53,6 +63,19 @@ export default function AppLayout({
   }
 
   const navItems = NAV_ITEMS.filter((item) => item.roles.includes(user.role));
+  const hasAccess = navItems.some(
+    (item) =>
+      pathname === item.href || pathname.startsWith(`${item.href}/`),
+  );
+
+  if (!hasAccess) {
+    return (
+      <main className="flex min-h-screen items-center justify-center gap-3 text-sm text-slate-500">
+        <Spinner className="text-slate-400" />
+        Redirigiendo…
+      </main>
+    );
+  }
 
   async function onLogout() {
     setSigningOut(true);

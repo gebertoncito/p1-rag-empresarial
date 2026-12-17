@@ -194,9 +194,23 @@ async def _finish_job(
         await session.commit()
         return
 
-    await session.execute(
-        delete(DocumentChunk).where(DocumentChunk.document_id == document.id)
-    )
+    if document.status == DocumentStatus.archived:
+        # El documento se archivó mientras se procesaba: no se resucita ni se
+        # tocan sus fragmentos; el trabajo simplemente termina.
+        job.status = IngestionStatus.done
+        job.last_error = None
+        job.locked_at = None
+        job.locked_by = None
+        job.finished_at = datetime.now(UTC)
+        await session.commit()
+        logger.info(
+            "ingestion_skipped_archived job_id=%s document_id=%s",
+            job.id,
+            document.id,
+        )
+        return
+
+    await session.execute(delete(DocumentChunk).where(DocumentChunk.document_id == document.id))
 
     now = datetime.now(UTC)
     for draft, vector in zip(drafts, vectors, strict=True):
@@ -250,7 +264,7 @@ async def _record_failure(
     job.locked_by = None
 
     document = await session.get(Document, job.document_id)
-    if document is not None:
+    if document is not None and document.status != DocumentStatus.archived:
         document.status = DocumentStatus.failed
         document.error_code = code
 
@@ -368,7 +382,14 @@ async def run_loop(
     factory = session_factory or SessionLocal
     worker = worker_id or default_worker_id()
     while not should_stop():
-        processed = await run_once(factory, worker_id=worker)
+        try:
+            processed = await run_once(factory, worker_id=worker)
+        except Exception:
+            # Un fallo transitorio (p. ej. PostgreSQL no disponible) no debe
+            # tumbar el worker: se registra y se reintenta en la siguiente vuelta.
+            logger.exception("worker_iteration_failed worker_id=%s", worker)
+            await asyncio.sleep(max(0.1, interval_seconds))
+            continue
         if processed:
             continue
         await asyncio.sleep(max(0.1, interval_seconds))

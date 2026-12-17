@@ -1,0 +1,62 @@
+{
+  "description": "Conjunto mínimo de calibración de la puerta de evidencia (Fase 5, pulido QA). Cada consulta con relevant_document debe superar la puerta contra su documento; las de relevant_document null no deben superarla nunca. Los datos son ficticios y reproducibles.",
+  "documents": [
+    {
+      "id": "devoluciones",
+      "title": "Política de devoluciones y reembolsos",
+      "content": "POLÍTICA DE DEVOLUCIONES Y REEMBOLSOS\n\nEl cliente dispone de 30 días naturales desde la recepción del pedido para solicitar la devolución de un producto sin indicar el motivo. Los productos personalizados, los alimentos perecederos y el software abierto no admiten devolución salvo defecto de fábrica.\n\nPara iniciar la devolución, el cliente debe contactar con atención al cliente indicando el número de pedido y el motivo. Se enviará una etiqueta de envío prepagada por correo electrónico en un plazo máximo de 24 horas.\n\nUna vez recibido el producto en almacén y verificado su estado, el reembolso se emitirá en el mismo método de pago utilizado en la compra. El reembolso se completa en un máximo de 5 días hábiles desde la recepción del producto. El cliente recibirá una notificación por correo electrónico cuando se procese el reembolso.\n\nSi el producto llega defectuoso, el cliente puede elegir entre el reenvío gratuito de la unidad o el reembolso completo, incluidos los gastos de envío originales.\n\nGESTIÓN DE CLIENTES ENFADADOS\n\nCuando un cliente exprese enfado por una incidencia, el agente debe escuchar sin interrumpir, reconocer el problema con lenguaje neutro y no prometer compensaciones que no estén aprobadas. Si la incidencia no se puede resolver en la primera llamada, se abre un ticket con prioridad alta y se escala al supervisor en un máximo de 24 horas. Está prohibido compartir datos de otros clientes o discutir con el cliente.\n\nLos agentes pueden ofrecer un cupón de hasta 10 euros como gesto comercial sin aprobación previa. Los cupones superiores requieren autorización del supervisor."
+    },
+    {
+      "id": "rrhh_vacaciones",
+      "title": "Manual de vacaciones y permisos",
+      "content": "MANUAL DE VACACIONES Y PERMISOS\n\nCada persona empleada dispone de 23 días laborables de vacaciones retribuidas al año. Las vacaciones se solicitan a través del portal interno con al menos 15 días de antelación. El responsable directo debe aprobar o rechazar la solicitud en un máximo de 3 días laborables.\n\nDurante los meses de julio y agosto, no se pueden disfrutar más de 10 días laborables consecutivos de vacaciones por persona para garantizar la cobertura del equipo.\n\nLos días de asuntos propios son 2 por año natural y no son acumulables de un año a otro. No requieren justificación pero deben comunicarse con 48 horas de antelación siempre que sea posible.\n\nEn caso de baja médica, la persona debe comunicar la baja a su responsable el primer día de ausencia y entregar el parte de baja en un máximo de 48 horas. La empresa complementa el 100 por cien del salario durante los primeros 7 días de baja.\n\nLas horas de formación obligatoria se consideran tiempo de trabajo efectivo y no descuentan vacaciones."
+    },
+    {
+      "id": "it_accesos",
+      "title": "Procedimiento de accesos y soporte IT",
+      "content": "PROCEDIMIENTO DE ACCESOS Y SOPORTE IT\n\nEl acceso remoto a los sistemas de la empresa se realiza exclusivamente mediante la VPN corporativa con autenticación multifactor. Las contraseñas deben tener al menos 14 caracteres y se cambian cada 90 días. Tras 5 intentos fallidos consecutivos, la cuenta se bloquea automáticamente durante 30 minutos.\n\nLas incidencias se clasifican en tres niveles. El nivel 1 afecta a un solo usuario y tiene un tiempo de respuesta de 8 horas laborables. El nivel 2 afecta a un equipo o departamento y se atiende en 4 horas laborables. El nivel 3 afecta a un servicio crítico o a toda la empresa y se atiende en 1 hora, todos los días del año.\n\nLa solicitud de alta de un nuevo empleado en los sistemas debe realizarse desde el portal de IT con el visto bueno del responsable. Los permisos se conceden por el principio de mínimo privilegio y se revisan cada trimestre.\n\nCuando un empleado causa baja en la empresa, su responsable debe comunicarlo a IT con al menos 24 horas de antelación para desactivar sus cuentas el último día de trabajo."
+    },
+    {
+      "id": "finanzas_gastos",
+      "title": "Política de gastos y dietas",
+      "content": "POLÍTICA DE GASTOS Y DIETAS\n\nLos gastos de restauración con clientes tienen un límite de 50 euros por persona y comida, con un máximo de 4 asistentes por invitación. Toda invitación debe indicar el nombre de los asistentes y el motivo comercial.\n\nLos informes de gastos se presentan antes del día 10 del mes siguiente a través de la herramienta interna, adjuntando la factura original. Las facturas sin el número de identificación fiscal del cliente no son reembolsables.\n\nEl uso de vehículo propio por motivos de trabajo se compensa con 0,26 euros por kilómetro recorrido. Los desplazamientos en taxi dentro de la ciudad requieren autorización del responsable solo si superan los 25 euros.\n\nLos anticipos de viaje se solicitan con al menos 5 días laborables de antelación y deben justificarse en un plazo máximo de 15 días desde la finalización del viaje. Los billetes de avión en clase turista y reservados con al menos 14 días de antelación son la opción preferente."
+    },
+    {
+      "id": "seguridad_incidentes",
+      "title": "Gestión de incidentes de seguridad de la información",
+      "content": "GESTIÓN DE INCIDENTES DE SEGURIDAD DE LA INFORMACIÓN\n\nLa información se clasifica en cuatro niveles: pública, interna, confidencial y restringida. La información restringida solo puede compartirse con personas autorizadas explícitamente y mediante canales cifrados.\n\nCualquier persona que detecte un incidente de seguridad, como una fuga de datos, un correo sospechoso o la pérdida de un dispositivo, debe notificarlo al equipo de seguridad en un plazo máximo de 1 hora a través del buzón de incidentes o del teléfono de guardia.\n\nSi el incidente implica datos personales y existe riesgo para los derechos de las personas, el delegado de protección de datos debe evaluar el caso y notificarlo a la autoridad de control en un máximo de 72 horas desde el conocimiento del incidente.\n\nLos dispositivos corporativos deben cifrarse en reposo y bloquearse automáticamente tras 5 minutos de inactividad. Está prohibido instalar software no aprobado en los equipos de la empresa."
+    }
+  ],
+  "queries": [
+    {"question": "¿Cuántos días tengo para devolver un producto?", "relevant_document": "devoluciones"},
+    {"question": "¿Cuánto tarda el reembolso después de recibir el producto?", "relevant_document": "devoluciones"},
+    {"question": "¿Cómo se gestiona un cliente enfadado por una incidencia?", "relevant_document": "devoluciones"},
+    {"question": "¿Qué cupón puede ofrecer un agente sin autorización?", "relevant_document": "devoluciones"},
+    {"question": "¿Cuántos días laborables de vacaciones al año tiene cada empleado?", "relevant_document": "rrhh_vacaciones"},
+    {"question": "¿Con cuánta antelación se solicita una baja médica?", "relevant_document": "rrhh_vacaciones"},
+    {"question": "¿Cuántos días de asuntos propios hay y se acumulan?", "relevant_document": "rrhh_vacaciones"},
+    {"question": "¿Cuántos días seguidos de vacaciones puedo pedir en agosto?", "relevant_document": "rrhh_vacaciones"},
+    {"question": "¿Cuánto tarda soporte en atender una incidencia de nivel 3?", "relevant_document": "it_accesos"},
+    {"question": "¿Qué longitud mínima debe tener la contraseña?", "relevant_document": "it_accesos"},
+    {"question": "¿Cómo se solicita el acceso remoto a los sistemas?", "relevant_document": "it_accesos"},
+    {"question": "¿Cuál es el límite de gastos de restauración con clientes?", "relevant_document": "finanzas_gastos"},
+    {"question": "¿Cuánto se paga por kilómetro usando vehículo propio?", "relevant_document": "finanzas_gastos"},
+    {"question": "¿Cuándo hay que presentar el informe de gastos?", "relevant_document": "finanzas_gastos"},
+    {"question": "¿En cuánto tiempo hay que notificar un incidente de seguridad?", "relevant_document": "seguridad_incidentes"},
+    {"question": "¿Cuántas horas hay para notificar una fuga de datos a la autoridad?", "relevant_document": "seguridad_incidentes"},
+    {"question": "¿Cómo se clasifica la información confidencial y restringida?", "relevant_document": "seguridad_incidentes"},
+
+    {"question": "¿Cuál es la contraseña del WiFi de la cafetería de Marte?", "relevant_document": null},
+    {"question": "¿A qué hora sale el tren de Madrid a Barcelona?", "relevant_document": null},
+    {"question": "¿Quién ganó el mundial de fútbol de 2022?", "relevant_document": null},
+    {"question": "¿Cuál es la receta de la paella valenciana?", "relevant_document": null},
+    {"question": "¿Cuánto cuesta la suscripción premium de la competencia?", "relevant_document": null},
+    {"question": "¿Qué dinosaurio era más grande, el Tiranosaurio o el Argentinosaurio?", "relevant_document": null},
+    {"question": "¿Cómo se configura el servidor de correo de una impresora HP?", "relevant_document": null},
+    {"question": "xylofonometro qwertyuiop zzz", "relevant_document": null},
+    {"question": "¿Cuál es la capital de Australia?", "relevant_document": null},
+    {"question": "¿Qué producto tiene más ventas en el mercado asiático este año?", "relevant_document": null},
+    {"question": "¿Cuántos días de teletrabajo ofrece la empresa para empleados de otro país?", "relevant_document": null},
+    {"question": "¿Cuál es el salario del director general?", "relevant_document": null}
+  ]
+}

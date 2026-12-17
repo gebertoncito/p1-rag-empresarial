@@ -39,9 +39,7 @@ async def _cleanup_documents() -> None:
         async with factory() as session:
             rows = (
                 await session.execute(
-                    select(Document.id, Document.storage_key).where(
-                        Document.title.like("TEST-%")
-                    )
+                    select(Document.id, Document.storage_key).where(Document.title.like("TEST-%"))
                 )
             ).all()
             document_ids = [row[0] for row in rows]
@@ -50,9 +48,7 @@ async def _cleanup_documents() -> None:
                 await session.execute(
                     delete(AuditEvent).where(AuditEvent.resource_id.in_(document_ids))
                 )
-                await session.execute(
-                    delete(Document).where(Document.id.in_(document_ids))
-                )
+                await session.execute(delete(Document).where(Document.id.in_(document_ids)))
                 await session.commit()
         for storage_key in storage_keys:
             path = settings.documents_dir / storage_key

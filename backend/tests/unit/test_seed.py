@@ -36,9 +36,7 @@ def seed_user() -> Iterator[str]:
 def test_seed_creates_missing_users_and_skips_existing(
     monkeypatch: pytest.MonkeyPatch, seed_user: str
 ) -> None:
-    monkeypatch.setattr(
-        seed_module, "DEFAULT_USERS", [(seed_user, UserRole.support_agent)]
-    )
+    monkeypatch.setattr(seed_module, "DEFAULT_USERS", [(seed_user, UserRole.support_agent)])
 
     asyncio.run(seed_module.seed("seed-password-12345"))
     asyncio.run(seed_module.seed("seed-password-12345"))
@@ -63,12 +61,8 @@ def test_seed_creates_missing_users_and_skips_existing(
     assert user.role is UserRole.support_agent
 
 
-def test_seed_main_uses_default_password(
-    monkeypatch: pytest.MonkeyPatch, seed_user: str
-) -> None:
-    monkeypatch.setattr(
-        seed_module, "DEFAULT_USERS", [(seed_user, UserRole.auditor)]
-    )
+def test_seed_main_uses_default_password(monkeypatch: pytest.MonkeyPatch, seed_user: str) -> None:
+    monkeypatch.setattr(seed_module, "DEFAULT_USERS", [(seed_user, UserRole.auditor)])
     monkeypatch.setattr("sys.argv", ["seed"])
 
     seed_module.main()

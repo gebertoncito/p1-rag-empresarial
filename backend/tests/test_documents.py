@@ -123,9 +123,7 @@ def test_unsupported_extension_returns_415(
     assert response.json()["code"] == "UNSUPPORTED_MEDIA_TYPE"
 
 
-def test_corrupt_pdf_returns_422(
-    client: TestClient, knowledge_headers: dict[str, str]
-) -> None:
+def test_corrupt_pdf_returns_422(client: TestClient, knowledge_headers: dict[str, str]) -> None:
     response = upload_document(
         client,
         knowledge_headers,
@@ -193,9 +191,7 @@ def test_patch_acl_updates_document_and_audits_old_new(
     assert event["metadata"]["new"]["allowed_roles"] == ["cs_manager"]
 
 
-def test_delete_archives_document(
-    client: TestClient, knowledge_headers: dict[str, str]
-) -> None:
+def test_delete_archives_document(client: TestClient, knowledge_headers: dict[str, str]) -> None:
     created = upload_document(client, knowledge_headers)
     document_id = created.json()["id"]
 
@@ -217,17 +213,13 @@ def test_reindex_conflicts_with_active_job(
     created = upload_document(client, knowledge_headers)
     document_id = created.json()["id"]
 
-    conflict = client.post(
-        f"{API}/documents/{document_id}/reindex", headers=knowledge_headers
-    )
+    conflict = client.post(f"{API}/documents/{document_id}/reindex", headers=knowledge_headers)
     assert conflict.status_code == 409
     assert conflict.json()["code"] == "INGESTION_IN_PROGRESS"
 
     finish_active_jobs(document_id)
 
-    accepted = client.post(
-        f"{API}/documents/{document_id}/reindex", headers=knowledge_headers
-    )
+    accepted = client.post(f"{API}/documents/{document_id}/reindex", headers=knowledge_headers)
     assert accepted.status_code == 202, accepted.text
     assert accepted.json()["status"] == "pending"
 
@@ -235,3 +227,22 @@ def test_reindex_conflicts_with_active_job(
     assert job is not None
     assert job["job_type"] == "reindex"
     assert job["status"] == "pending"
+
+
+def test_reindex_rejects_archived_document(
+    client: TestClient, knowledge_headers: dict[str, str]
+) -> None:
+    created = upload_document(client, knowledge_headers)
+    document_id = created.json()["id"]
+
+    archived = client.delete(f"{API}/documents/{document_id}", headers=knowledge_headers)
+    assert archived.status_code == 204
+    finish_active_jobs(document_id)
+
+    rejected = client.post(f"{API}/documents/{document_id}/reindex", headers=knowledge_headers)
+    assert rejected.status_code == 409
+    assert rejected.json()["code"] == "DOCUMENT_ARCHIVED"
+
+    job = get_latest_job(document_id)
+    assert job is not None
+    assert job["job_type"] != "reindex"

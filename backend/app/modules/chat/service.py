@@ -171,9 +171,7 @@ def _parse_answer(
         raise _InvalidAnswer("invalid_citation_count")
 
     by_id = {chunk.chunk_id: chunk for chunk in chunks}
-    by_label = {
-        evidence_label(index): chunk for index, chunk in enumerate(chunks, start=1)
-    }
+    by_label = {evidence_label(index): chunk for index, chunk in enumerate(chunks, start=1)}
     parsed: list[tuple[RetrievedChunk, str]] = []
     seen: set[uuid.UUID] = set()
     for item in citations_raw:

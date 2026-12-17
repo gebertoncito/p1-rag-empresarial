@@ -3,11 +3,12 @@ from __future__ import annotations
 import time
 import uuid
 from collections import defaultdict, deque
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import get_settings
 from app.core.errors import AppError
 from app.core.security import (
     dummy_password_hash,
@@ -56,9 +57,7 @@ class LoginRateLimiter:
 login_rate_limiter = LoginRateLimiter()
 
 
-async def authenticate_user(
-    session: AsyncSession, *, username: str, password: str
-) -> User:
+async def authenticate_user(session: AsyncSession, *, username: str, password: str) -> User:
     normalized = normalize_username(username)
     user = await session.scalar(select(User).where(func.lower(User.username) == normalized))
 
@@ -118,6 +117,19 @@ async def rotate_refresh_token(
 
     if token.revoked_at is not None:
         if token.replaced_by_id is not None:
+            grace = timedelta(seconds=get_settings().refresh_reuse_grace_seconds)
+            if grace > timedelta(0) and now - token.revoked_at <= grace:
+                record_audit(
+                    session,
+                    action="auth.refresh",
+                    outcome="failure",
+                    actor_role=None,
+                    request_id=request_id,
+                    ip_hash=ip_hash,
+                    metadata={"reason": "refresh_race"},
+                )
+                await session.commit()
+                raise AppError(401, "AUTH_REQUIRED", "Sesión no válida o expirada.")
             family = await session.scalars(
                 select(RefreshToken)
                 .where(RefreshToken.family_id == token.family_id)
@@ -188,9 +200,7 @@ async def revoke_refresh_token(
 ) -> None:
     if raw_token:
         token = await session.scalar(
-            select(RefreshToken).where(
-                RefreshToken.token_hash == hash_refresh_token(raw_token)
-            )
+            select(RefreshToken).where(RefreshToken.token_hash == hash_refresh_token(raw_token))
         )
         if token is not None and token.revoked_at is None:
             token.revoked_at = datetime.now(UTC)

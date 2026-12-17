@@ -97,6 +97,16 @@ uv run ruff check app tests
 uv run pyright app
 ```
 
+## Calibración de la puerta de evidencia
+
+La decisión de responder o devolver `insufficient_evidence` depende de `EVIDENCE_MIN_VECTOR_SIMILARITY` (similitud coseno del mejor fragmento) y `EVIDENCE_MIN_FTS_RANK` (rango léxico de PostgreSQL). Los valores por defecto están calibrados con `eval/evidence_gate.json` (5 documentos sintéticos, 29 preguntas: 17 relevantes y 12 sin relación) usando el modelo real `intfloat/multilingual-e5-small`:
+
+```powershell
+uv run --extra embeddings python -m app.scripts.calibrate_evidence
+```
+
+Resultado con los umbrales por defecto (`0.82` / `0.005`): 28 de 29 aciertos (17/17 relevantes aceptadas, 11/12 negativas rechazadas). El script también imprime el barrido de umbrales vectoriales y combinados para justificar los valores. El conjunto es sintético y pequeño; la calibración con documentos y preguntas reales queda pendiente.
+
 ## Endpoints principales
 
 | Método | Ruta | Rol |

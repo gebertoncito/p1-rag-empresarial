@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from app.core.config import get_settings
 from app.embeddings import get_embedding_provider
-from app.modules.ingestion.service import run_once
+from app.modules.ingestion.service import _record_failure, run_once
 from tests.helpers import get_chunks, get_document_row, get_latest_job
 
 API = "/api/v1"
@@ -189,3 +189,68 @@ def test_pdf_without_text_fails_asynchronously(
     assert job is not None
     assert job["status"] == "retry"
     assert job["last_error"] == "No se pudo extraer texto del documento."
+
+
+def test_archived_document_is_not_resurrected_by_pending_job(
+    client: TestClient,
+    knowledge_headers: dict[str, str],
+    hashing_embeddings: None,
+) -> None:
+    document_id = _upload(
+        client,
+        knowledge_headers,
+        department="soporte",
+        allowed_roles='["support_agent"]',
+    )
+    archived = client.delete(f"{API}/documents/{document_id}", headers=knowledge_headers)
+    assert archived.status_code == 204
+
+    assert _run_worker(document_id) is True
+
+    document = get_document_row(document_id)
+    assert document is not None
+    assert document["status"] == "archived"
+    assert document["archived_at"] is not None
+    assert document["chunk_count"] == 0
+    assert get_chunks(document_id) == []
+    job = get_latest_job(document_id)
+    assert job is not None
+    assert job["status"] == "done"
+
+
+def test_record_failure_keeps_archived_document_archived(
+    client: TestClient,
+    knowledge_headers: dict[str, str],
+    hashing_embeddings: None,
+) -> None:
+    document_id = _upload(
+        client,
+        knowledge_headers,
+        department="soporte",
+        allowed_roles='["support_agent"]',
+    )
+    archived = client.delete(f"{API}/documents/{document_id}", headers=knowledge_headers)
+    assert archived.status_code == 204
+    job = get_latest_job(document_id)
+    assert job is not None
+
+    async def fail_job() -> None:
+        engine = create_async_engine(get_settings().database_url, pool_pre_ping=True)
+        factory = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
+        try:
+            async with factory() as session:
+                await _record_failure(
+                    session,
+                    job_id=uuid.UUID(str(job["id"])),
+                    code="EXTRACTION_ERROR",
+                    message="fallo de prueba",
+                )
+        finally:
+            await engine.dispose()
+
+    asyncio.run(fail_job())
+
+    document = get_document_row(document_id)
+    assert document is not None
+    assert document["status"] == "archived"
+    assert document["error_code"] is None

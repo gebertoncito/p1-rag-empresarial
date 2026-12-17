@@ -30,9 +30,7 @@ async def seed(password: str) -> None:
             created = 0
             for username, role in DEFAULT_USERS:
                 normalized = normalize_username(username)
-                existing = await session.scalar(
-                    select(User).where(User.username == normalized)
-                )
+                existing = await session.scalar(select(User).where(User.username == normalized))
                 if existing is not None:
                     continue
                 session.add(

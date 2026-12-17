@@ -35,9 +35,7 @@ def test_password_hash_and_verify() -> None:
 
 def test_access_token_roundtrip() -> None:
     user_id = uuid.uuid4()
-    token = create_access_token(
-        user_id=user_id, role=UserRole.support_agent, token_version=3
-    )
+    token = create_access_token(user_id=user_id, role=UserRole.support_agent, token_version=3)
 
     payload = decode_access_token(token)
 
@@ -49,9 +47,7 @@ def test_access_token_roundtrip() -> None:
 
 
 def test_access_token_rejects_tampering() -> None:
-    token = create_access_token(
-        user_id=uuid.uuid4(), role=UserRole.admin, token_version=1
-    )
+    token = create_access_token(user_id=uuid.uuid4(), role=UserRole.admin, token_version=1)
 
     with pytest.raises(jwt.InvalidTokenError):
         decode_access_token(f"{token}x")

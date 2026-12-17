@@ -9,7 +9,12 @@ import {
   useState,
 } from "react";
 
-import { apiFetch, refreshAccessToken, setAccessToken } from "./api";
+import {
+  apiFetch,
+  onTokenChange,
+  refreshAccessToken,
+  setAccessToken,
+} from "./api";
 import type { Me, TokenResponse } from "./types";
 
 type AuthStatus = "loading" | "authenticated" | "anonymous";
@@ -17,7 +22,7 @@ type AuthStatus = "loading" | "authenticated" | "anonymous";
 interface AuthContextValue {
   user: Me | null;
   status: AuthStatus;
-  login: (username: string, password: string) => Promise<void>;
+  login: (username: string, password: string) => Promise<Me>;
   logout: () => Promise<void>;
 }
 
@@ -63,6 +68,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    // Si una renovación falla (sesión revocada, usuario desactivado o cambio de
+    // rol), el token se limpia y la UI debe volver al login en lugar de quedar
+    // "autenticada" mostrando errores 401.
+    return onTokenChange((token) => {
+      if (token === null) {
+        setUser(null);
+        setStatus("anonymous");
+      }
+    });
+  }, []);
+
   const login = useCallback(
     async (username: string, password: string) => {
       const tokens = await apiFetch<TokenResponse>("/auth/login", {
@@ -70,7 +87,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         body: JSON.stringify({ username, password }),
       });
       setAccessToken(tokens.access_token);
-      await loadMe();
+      return loadMe();
     },
     [loadMe],
   );
@@ -78,6 +95,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = useCallback(async () => {
     try {
       await apiFetch<void>("/auth/logout", { method: "POST" });
+    } catch {
+      // La sesión local debe cerrarse aunque el backend no responda.
     } finally {
       setAccessToken(null);
       setUser(null);

@@ -80,6 +80,11 @@ export const ASSIGNABLE_ROLES: UserRole[] = [
   "admin",
 ];
 
+export function landingPathForRole(role: UserRole): string {
+  // El auditor no tiene acceso a consultas: su página inicial es la auditoría.
+  return role === "auditor" ? "/audit" : "/chat";
+}
+
 export const ACL_ROLES: UserRole[] = [
   "support_agent",
   "cs_manager",

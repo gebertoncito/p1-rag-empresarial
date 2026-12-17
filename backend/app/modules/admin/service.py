@@ -72,9 +72,7 @@ async def metrics(session: AsyncSession) -> MetricsOut:
     active_documents = Document.archived_at.is_(None)
     status_rows = (
         await session.execute(
-            select(Document.status, func.count())
-            .where(active_documents)
-            .group_by(Document.status)
+            select(Document.status, func.count()).where(active_documents).group_by(Document.status)
         )
     ).all()
     by_status = {status: count for status, count in status_rows}
@@ -87,9 +85,7 @@ async def metrics(session: AsyncSession) -> MetricsOut:
     )
 
     total_conversations = await session.scalar(
-        select(func.count())
-        .select_from(Conversation)
-        .where(Conversation.deleted_at.is_(None))
+        select(func.count()).select_from(Conversation).where(Conversation.deleted_at.is_(None))
     )
     chat_rows = (
         await session.execute(
@@ -121,9 +117,7 @@ async def metrics(session: AsyncSession) -> MetricsOut:
     )
 
 
-async def list_users(
-    session: AsyncSession, *, limit: int, offset: int
-) -> tuple[list[User], int]:
+async def list_users(session: AsyncSession, *, limit: int, offset: int) -> tuple[list[User], int]:
     items = list(
         (
             await session.scalars(
@@ -146,9 +140,7 @@ async def create_user(
     username = normalize_username(payload.username)
     if len(username) < 3:
         raise AppError(400, "VALIDATION_ERROR", "El nombre de usuario no es válido.")
-    existing = await session.scalar(
-        select(User.id).where(func.lower(User.username) == username)
-    )
+    existing = await session.scalar(select(User.id).where(func.lower(User.username) == username))
     if existing is not None:
         raise AppError(409, "USERNAME_TAKEN", "El nombre de usuario ya existe.")
 
@@ -280,9 +272,7 @@ async def list_audit_events(
             )
         ).all()
     )
-    total = await session.scalar(
-        select(func.count()).select_from(AuditEvent).where(*conditions)
-    )
+    total = await session.scalar(select(func.count()).select_from(AuditEvent).where(*conditions))
     items = [
         AuditOut(
             id=event.id,

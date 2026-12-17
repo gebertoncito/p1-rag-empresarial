@@ -64,9 +64,7 @@ def test_readyz_ok_when_all_dependencies_are_up(
     }
 
 
-def test_readyz_fails_when_llm_is_down(
-    client: TestClient, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_readyz_fails_when_llm_is_down(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(get_settings(), "llm_backend", "ollama")
     _patch_httpx(monkeypatch, error=httpx.ConnectError("no Ollama"))
 

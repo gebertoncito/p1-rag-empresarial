@@ -129,13 +129,9 @@ def _validate_signature(path: Path, kind: str) -> None:
         with path.open("rb") as handle:
             header = handle.read(1024)
         if kind == "pdf" and not header.startswith(b"%PDF-"):
-            raise AppError(
-                422, "INVALID_DOCUMENT", "El archivo no es un PDF válido."
-            )
+            raise AppError(422, "INVALID_DOCUMENT", "El archivo no es un PDF válido.")
         if kind == "docx" and not header.startswith(b"PK"):
-            raise AppError(
-                422, "INVALID_DOCUMENT", "El archivo no es un DOCX válido."
-            )
+            raise AppError(422, "INVALID_DOCUMENT", "El archivo no es un DOCX válido.")
         return
 
     try:
@@ -195,9 +191,7 @@ async def create_document(
         size_bytes, sha256 = await _persist_upload(upload, tmp_path)
         _validate_signature(tmp_path, kind)
 
-        existing_id = await session.scalar(
-            select(Document.id).where(Document.sha256 == sha256)
-        )
+        existing_id = await session.scalar(select(Document.id).where(Document.sha256 == sha256))
         if existing_id is not None:
             raise AppError(
                 409,
@@ -248,9 +242,7 @@ async def create_document(
         except IntegrityError as exc:
             await session.rollback()
             storage.delete(storage_key)
-            existing_id = await session.scalar(
-                select(Document.id).where(Document.sha256 == sha256)
-            )
+            existing_id = await session.scalar(select(Document.id).where(Document.sha256 == sha256))
             if existing_id is not None:
                 raise AppError(
                     409,
@@ -405,6 +397,12 @@ async def reindex_document(
     ip_hash: str | None,
 ) -> IngestionJob:
     document = await get_document(session, document_id)
+    if document.status == DocumentStatus.archived:
+        raise AppError(
+            409,
+            "DOCUMENT_ARCHIVED",
+            "No se puede reindexar un documento archivado.",
+        )
 
     active_job_id = await session.scalar(
         select(IngestionJob.id).where(

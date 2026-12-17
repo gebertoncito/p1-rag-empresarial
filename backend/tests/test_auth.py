@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.core.config import get_settings
@@ -79,9 +80,7 @@ def test_refresh_rejects_unknown_origin(client: TestClient) -> None:
     client.cookies.clear()
     assert _login(client).status_code == 200
 
-    response = client.post(
-        f"{API}/auth/refresh", headers={"Origin": "https://evil.example"}
-    )
+    response = client.post(f"{API}/auth/refresh", headers={"Origin": "https://evil.example"})
 
     assert response.status_code == 403
     assert response.json()["code"] == "FORBIDDEN"
@@ -101,8 +100,9 @@ def test_refresh_rotates_cookie(client: TestClient) -> None:
     assert current != previous
 
 
-def test_refresh_reuse_revokes_family(client: TestClient) -> None:
+def test_refresh_reuse_revokes_family(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     client.cookies.clear()
+    monkeypatch.setattr(get_settings(), "refresh_reuse_grace_seconds", 0.0)
     assert _login(client).status_code == 200
     name = get_settings().refresh_cookie_name
     previous = client.cookies.get(name)
@@ -121,6 +121,33 @@ def test_refresh_reuse_revokes_family(client: TestClient) -> None:
     client.cookies.set(name, rotated, path=f"{API}/auth")
     after_reuse = client.post(f"{API}/auth/refresh")
     assert after_reuse.status_code == 401
+
+
+def test_refresh_replay_within_grace_does_not_revoke_family(client: TestClient) -> None:
+    client.cookies.clear()
+    settings = get_settings()
+    assert settings.refresh_reuse_grace_seconds > 0
+    assert _login(client).status_code == 200
+    name = settings.refresh_cookie_name
+    previous = client.cookies.get(name)
+
+    assert client.post(f"{API}/auth/refresh").status_code == 200
+    rotated = client.cookies.get(name)
+    assert rotated and rotated != previous
+
+    # Otra pestaña que aún tenía la cookie anterior: no debe tumbar la sesión.
+    client.cookies.clear()
+    client.cookies.set(name, previous, path=f"{API}/auth")
+    replay = client.post(f"{API}/auth/refresh")
+    assert replay.status_code == 401
+    assert replay.json()["code"] == "AUTH_REQUIRED"
+
+    # La cookie rotada sigue siendo válida y puede seguir rotando.
+    client.cookies.clear()
+    client.cookies.set(name, rotated, path=f"{API}/auth")
+    still_valid = client.post(f"{API}/auth/refresh")
+    assert still_valid.status_code == 200
+    assert still_valid.json()["access_token"]
 
 
 def test_logout_revokes_refresh_token(client: TestClient) -> None:
